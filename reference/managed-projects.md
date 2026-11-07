@@ -38,3 +38,22 @@ When working on a managed project, read its entry here first to understand its s
   - `/check-feedback` has no intake channel (penny post reads GitHub issues; this repo is on Bitbucket). Deposited anyway at developer request — a possible driver for a non-GitHub mailbox. The wrapper says so and tells Claude to stop rather than improvise.
   - Penny post and process helpers wrappers depend on this NLA staying at `../nla-claude-code/`.
   - Node isn't installed in the VM; Gulp `build/` output is tracked in git, so frontend source changes need the developer to rebuild and commit.
+
+### amg15_affiliate
+
+- **Path:** `../amg15_affiliate` (sibling of this NLA; `/var/scripts/amg15_affiliate` on the VM symlinks to it)
+- **Language/Framework:** Python 3.7 (pinned — pydantic 2.5.3), cron job; MySQL via `mysqlclient`; Amazon Creators API through `amightygirl.creatorsapi-sdk`. Remote on Bitbucket (`amg_aaron/affiliates1.5`).
+- **Date added:** 2026-11-06
+- **What was deposited:**
+  - `CLAUDE.md` — rewritten as a router: posture (unattended job, Python 3.7 lock), run-freely vs ask-first scripts, git, pointer to the project's docs system
+  - `.claude/docs/conventions.md` — commands (venv), architecture and vendor/product pair pattern, config, flags, style, verification via `detail-run.py`, dependencies
+  - `.claude/skills/friction-log/`, `.claude/skills/code-note/` — standalone; logs at `.claude/reference/`
+  - Process helpers wrappers `/unpack`, `/brainstorm-cluster`, `/steelman`, `/devils-advocate` → `../nla-claude-code/packages/nla-process-helpers/app/`
+  - First code note: vendor API credentials committed in `config/vendors.yml.*`
+- **Notes:**
+  - **Tracked in git**, unlike www. The pre-NLA `CLAUDE.md`, the four `/docs*`/`/refresh` skills and `docs/` were already committed (`cb7f401`, 2026-02-04), so the original is in history and deposits follow suit. Nothing committed by setup.
+  - **Imported and upgraded the project's own docs system** (`docs/SYSTEM.md`, HANDOFF, decisions, session logs) at developer request — "where our practices are better, upgrade." Kept the formats; replaced directive language with reasons; session start reads HANDOFF only; session logs optional for small tasks; fixed the skills' invalid `user_invocable` frontmatter. Recorded as a decision in `docs/planning/decisions.md` (2026-11-06). Archived the unclosed Feb 5 session log.
+  - **Corrected stale claims** in the old CLAUDE.md: migration described as in progress (done Feb 5), Bookshop/iTunes/CJ listed as active (disabled; only four Amazon regions run), `vendors.yml.dist` (doesn't exist — `vendors.yml` is a tracked symlink to `vendors.yml.all`), bare `python` (use `./venv/bin/python`).
+  - **Ask-first rule:** `run.py`, `cron.sh`, `get_parents.py`, `get_sales_data.py` (live APIs with production credentials, production S3). `detail-run.py` reads only. Varnish purging (`purge.py`, and `run.py` on price changes) is not a concern per developer 2026-11-07 — `purge.py` runs freely.
+  - **Open question:** how production gets code (git pull?). `.claude/settings.local.json` (globally gitignored) pre-allowed `./cron.sh:*`, `git push:*`, `python:*` and `./venv/bin/python:*`, which skipped the permission prompt for ask-first scripts. Removed at developer request 2026-11-06; the venv allow was narrowed to `./venv/bin/python detail-run.py:*`.
+  - Penny post not deposited (Bitbucket, no intake channel); can be added later.

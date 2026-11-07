@@ -2,7 +2,7 @@
 
 Current state of nla-claude-code.
 
-**Last updated:** 2026-06-05
+**Last updated:** 2026-11-07
 
 ## Tasks
 
@@ -42,6 +42,7 @@ Current state of nla-claude-code.
 ## Managed Projects
 
 - `www.amightygirl.com` (added 2026-10-28) — Magento 1.9 store; see `reference/managed-projects.md`.
+- `amg15_affiliate` (added 2026-11-06) — Python 3.7 affiliate price fetcher; see `reference/managed-projects.md`.
 
 ## Installed Packages
 
@@ -58,3 +59,4 @@ Current state of nla-claude-code.
 - 2026-06-05: Framework update session. Migrated to `packages/` submodule layout (framework pinned v0.0.12, penny-post v0.0.1). Added seven framework skills as thin wrappers: `/check-updates`, `/think`, `/debrief`, `/close`, `/session-checkpoint`, `/guide`, `/export`.
 - 2026-10-28: Installed process helpers (`packages/nla-process-helpers/`, pinned v0.0.1) with four thin wrappers.
 - 2026-10-28: Set up first managed project, www.amightygirl.com (Magento 1.9).
+- 2026-11-06: Set up amg15_affiliate (Python 3.7 cron job); upgraded its pre-NLA docs system in place.
